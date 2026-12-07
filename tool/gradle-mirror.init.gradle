@@ -1,0 +1,32 @@
+def mirrors = [
+    'https://maven.aliyun.com/repository/google',
+    'https://maven.aliyun.com/repository/central',
+    'https://maven.aliyun.com/repository/gradle-plugin'
+]
+
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        mirrors.each { mirrorUrl ->
+            maven { url mirrorUrl }
+        }
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+settingsEvaluated { settings ->
+    def repositories = settings.dependencyResolutionManagement.repositories
+    repositories.clear()
+    mirrors.each { mirrorUrl ->
+        repositories.maven { url mirrorUrl }
+    }
+}
+
+allprojects { project ->
+    buildscript.repositories {
+        mirrors.each { mirrorUrl ->
+            maven { url mirrorUrl }
+        }
+    }
+}
