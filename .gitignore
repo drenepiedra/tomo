@@ -19,3 +19,8 @@ ios/Flutter/Flutter.podspec
 *.log
 tool/rar-probe-classes/
 android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+
+# Firma de release: nunca subir al repositorio
+android/key.properties
+*.jks
+*.keystore

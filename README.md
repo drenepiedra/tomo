@@ -105,6 +105,19 @@ genera al ejecutar `flutter run` o `flutter build`. Si abres primero Android Stu
 sincronización se queja de `flutter.sdk`, ejecuta antes `flutter pub get` y `flutter run`
 en la terminal, o `flutter create --platforms=android .` (no sobrescribe archivos existentes).
 
+### Release para Google Play
+
+La firma se lee de `android/key.properties`, que no se sube al repositorio. Copia en `android/`
+ese archivo y el almacén `tomo-upload.jks`, sube el número tras el `+` en `version`
+(`pubspec.yaml`) y ejecuta:
+
+```bash
+flutter build appbundle --release
+```
+
+El AAB queda en `build/app/outputs/bundle/release/app-release.aab`. Sin `key.properties` se firma
+con la clave debug y Google Play lo rechaza.
+
 ### Redes con proxy / Google Maven bloqueado
 
 Este equipo tiene un proxy que bloquea `dl.google.com`. El proyecto ya está preparado:
